@@ -6,13 +6,8 @@ struct ContentView: View {
 
     var body: some View {
         if authManager.isAuthenticated {
-            VStack {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.largeTitle)
-                    .foregroundColor(.green)
-                Text("You are signed in!")
-                    .font(.title)
-            }
+            HomeView()
+                .environmentObject(authManager)
         } else {
             ZStack {
                 // Background Color
@@ -46,6 +41,7 @@ struct ContentView: View {
                     Spacer()
                     
                  // Action to start Auth
+                VStack(spacing: 12) {
                     Button(action: {
                         authManager.startAppleLogin()
                     }) {
@@ -65,8 +61,30 @@ struct ContentView: View {
                                 .stroke(Color.white.opacity(0.4), lineWidth: 1)
                         )
                     }
-                    .padding(.horizontal, 30)
-                    .padding(.bottom, 10)
+                    
+                    Button(action: {
+                        authManager.startGoogleLogin()
+                    }) {
+                        HStack {
+                            // Using a globe as placeholder for Google G, or just text
+                            Image(systemName: "globe") 
+                                .font(.system(size: 20))
+                            Text("Continue with Google")
+                                .font(.system(size: 19, weight: .semibold))
+                        }
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 56)
+                        .background(Color(red: 0.26, green: 0.52, blue: 0.96)) // Google Blue-ish
+                        .cornerRadius(28)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 28)
+                                .stroke(Color.white.opacity(0.2), lineWidth: 1)
+                        )
+                    }
+                }
+                .padding(.horizontal, 30)
+                .padding(.bottom, 10)
                     
                     // Footer
                     Text("If you proceed, it means you agree to our [Terms and Conditions](https://example.com) and have read our [Privacy Policy](https://example.com).")
@@ -85,7 +103,7 @@ struct ContentView: View {
     }
 }
 
-extension String: Identifiable {
+extension String: @retroactive Identifiable {
     public var id: String { self }
 }
 

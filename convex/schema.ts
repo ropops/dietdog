@@ -7,4 +7,7 @@ export default defineSchema({
     name: v.optional(v.string()),
     email: v.optional(v.string()),
   }).index("by_token", ["tokenIdentifier"]),
+  testing_flowers: defineTable({
+    flow_name: v.string(),
+  }),
 });

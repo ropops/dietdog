@@ -1,4 +1,5 @@
 import { mutation, action } from "./_generated/server";
+import { api } from "./_generated/api";
 import { v } from "convex/values";
 
 /**
@@ -51,12 +52,35 @@ export const signInWithApple = action({
         const effectiveId = args.userIdentifier || "simulation_id_" + args.token.slice(0, 10);
 
         // Call mutation to store user
-        await ctx.runMutation("auth:storeUser", {
+        await ctx.runMutation(api.auth.storeUser, {
             tokenIdentifier: effectiveId,
             name: args.name,
             email: args.email
         });
 
-        return { success: true, userId: effectiveId };
+        return effectiveId;
+    },
+});
+
+export const signInWithGoogle = action({
+    args: {
+        token: v.string(), // The ID Token from Google
+        userIdentifier: v.optional(v.string()),
+        name: v.optional(v.string()),
+        email: v.optional(v.string()),
+    },
+    handler: async (ctx, args) => {
+        // TODO: Verify `args.token` using a library or Google API if strict security is needed.
+        // For now, we simulate success and store the user.
+
+        const effectiveId = args.userIdentifier || "google_" + args.token.slice(0, 10);
+
+        await ctx.runMutation(api.auth.storeUser, {
+            tokenIdentifier: effectiveId,
+            name: args.name,
+            email: args.email
+        });
+
+        return effectiveId;
     },
 });

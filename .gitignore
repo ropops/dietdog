@@ -1,0 +1,5 @@
+.env.local
+node_modules/
+convex/_generated/
+.DS_Store
+DerivedData/
